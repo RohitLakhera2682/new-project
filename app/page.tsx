@@ -1,103 +1,389 @@
-import Image from "next/image";
+import { Phone, Mail, ArrowRight, CheckCircle, Shield, Award } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import Image from "next/image"
+import Link from "next/link"
 
-export default function Home() {
+const services = [
+  {
+    title: "Home Theatre Supply & Install",
+    description:
+      "Complete home entertainment solutions with premium audio-visual equipment and professional installation.",
+    icon: "🎬",
+    image: "/images/home-theatre-installation.jpg",
+  },
+  {
+    title: "Digital Signage",
+    description: "Dynamic digital displays, menu boards, and content creation for businesses and hospitality venues.",
+    icon: "📺",
+    image: "/images/digital-signage-restaurant.jpg",
+  },
+  {
+    title: "CCTV Installation",
+    description: "Professional security camera systems for homes and businesses with remote monitoring capabilities.",
+    icon: "📹",
+    image: "/images/cctv-security-system.jpg",
+  },
+  {
+    title: "Smart Home Automation",
+    description: "Intelligent lighting, climate control, intercom systems, and sensor alarms for modern living.",
+    icon: "🏠",
+    image: "/images/smart-home-automation.jpg",
+  },
+  {
+    title: "Data/Network Cabling",
+    description:
+      "Structured cabling solutions for reliable internet, phone, and data connectivity throughout your property.",
+    icon: "🔌",
+    image: "/images/network-cabling-installation.jpg",
+  },
+]
+
+export default function HomePage() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-white">
+      {/* Navigation */}
+      <nav className="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center">
+              <Link href="/" className="text-2xl font-bold text-gray-900">
+                Sabrtel
+              </Link>
+            </div>
+            <div className="hidden md:block">
+              <div className="ml-10 flex items-baseline space-x-8">
+                <Link href="/" className="text-gray-900 hover:text-blue-600 px-3 py-2 text-sm font-medium">
+                  Home
+                </Link>
+                <Link href="/about" className="text-gray-600 hover:text-blue-600 px-3 py-2 text-sm font-medium">
+                  About
+                </Link>
+                <Link href="/services" className="text-gray-600 hover:text-blue-600 px-3 py-2 text-sm font-medium">
+                  Services
+                </Link>
+                <Link href="/projects" className="text-gray-600 hover:text-blue-600 px-3 py-2 text-sm font-medium">
+                  Projects
+                </Link>
+                <Link href="/contact" className="text-gray-600 hover:text-blue-600 px-3 py-2 text-sm font-medium">
+                  Contact
+                </Link>
+              </div>
+            </div>
+            <div className="flex items-center space-x-4">
+              <div className="hidden lg:flex items-center space-x-4 text-sm">
+                <div className="flex items-center space-x-1">
+                  <Phone className="h-4 w-4 text-blue-600" />
+                  <span className="text-gray-600">1300 SABRTEL</span>
+                </div>
+                <div className="flex items-center space-x-1">
+                  <Mail className="h-4 w-4 text-blue-600" />
+                  <span className="text-gray-600">info@sabrtel.com.au</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="bg-gradient-to-br from-blue-50 to-white py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+                Your Technology Partner for Modern Living &amp; Business
+              </h1>
+              <p className="text-xl text-gray-600 mb-8">
+                From telecommunications to smart home automation, we deliver cutting-edge technology solutions that
+                enhance your lifestyle and business operations.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button size="lg" className="bg-blue-600 hover:bg-blue-700">
+                  Get Free Quote
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+                <Button size="lg" variant="outline">
+                  View Our Work
+                </Button>
+              </div>
+            </div>
+            <div className="relative">
+              <Image
+                src="/images/hero-smart-home.jpg"
+                alt="Modern smart home technology"
+                width={600}
+                height={500}
+                className="rounded-lg shadow-xl"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust Badges */}
+      <section className="py-12 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap justify-center items-center gap-8">
+            <Badge variant="outline" className="px-4 py-2 text-sm font-medium">
+              <Shield className="h-4 w-4 mr-2" />
+              Licensed Installer
+            </Badge>
+            <Badge variant="outline" className="px-4 py-2 text-sm font-medium">
+              <Award className="h-4 w-4 mr-2" />
+              Telstra Wholesale Partner
+            </Badge>
+            <Badge variant="outline" className="px-4 py-2 text-sm font-medium">
+              <CheckCircle className="h-4 w-4 mr-2" />
+              Fully Insured
+            </Badge>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">About Sabrtel</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              We&apos;re your trusted technology partner, specializing in telecommunications and smart home solutions. From
+              residential installations to commercial projects, we help families and businesses embrace modern
+              technology with confidence and ease.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="text-center">
+              <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl">🏠</span>
+              </div>
+              <h3 className="text-lg font-semibold mb-2">Residential Solutions</h3>
+              <p className="text-gray-600">
+                Smart homes, entertainment systems, and reliable connectivity for modern families.
+              </p>
+            </div>
+            <div className="text-center">
+              <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl">🏢</span>
+              </div>
+              <h3 className="text-lg font-semibold mb-2">Business Services</h3>
+              <p className="text-gray-600">
+                Professional installations, digital signage, and network infrastructure for businesses.
+              </p>
+            </div>
+            <div className="text-center">
+              <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-2xl">🔧</span>
+              </div>
+              <h3 className="text-lg font-semibold mb-2">Expert Installation</h3>
+              <p className="text-gray-600">
+                Licensed professionals with years of experience in telecommunications and automation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Telecom Section */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-3xl font-bold text-gray-900 mb-6">Telecommunications Solutions</h2>
+              <p className="text-lg text-gray-600 mb-6">
+                Stay connected with reliable phone and internet services. As a Telstra Wholesale partner, we provide
+                competitive rates and exceptional service for both residential and business customers.
+              </p>
+              <div className="space-y-4 mb-8">
+                <div className="flex items-center space-x-3">
+                  <CheckCircle className="h-5 w-5 text-green-500" />
+                  <span>Competitive rates on phone and internet plans</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <CheckCircle className="h-5 w-5 text-green-500" />
+                  <span>Telstra Wholesale network reliability</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <CheckCircle className="h-5 w-5 text-green-500" />
+                  <span>Local Australian support</span>
+                </div>
+                <div className="flex items-center space-x-3">
+                  <CheckCircle className="h-5 w-5 text-green-500" />
+                  <span>Business and residential plans available</span>
+                </div>
+              </div>
+              <Button size="lg" className="bg-blue-600 hover:bg-blue-700">
+                Request Telecom Info
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </div>
+            <div>
+              <Image
+                src="/images/telecommunications-service.jpg"
+                alt="Telecommunications services"
+                width={500}
+                height={400}
+                className="rounded-lg shadow-lg"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Smart Home Services */}
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Smart Home &amp; Tech Services</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Transform your space with cutting-edge technology solutions designed for modern living and business
+              efficiency.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {services.map((service, index) => (
+              <Card key={index} className="group hover:shadow-lg transition-shadow duration-300">
+                <CardHeader className="pb-4">
+                  <div className="relative h-48 mb-4 rounded-lg overflow-hidden">
+                    <Image
+                      src={service.image || "/placeholder.svg"}
+                      alt={service.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <div className="text-2xl">{service.icon}</div>
+                    <CardTitle className="text-lg">{service.title}</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <CardDescription className="text-gray-600 mb-4">{service.description}</CardDescription>
+                  <Button
+                    variant="outline"
+                    className="w-full group-hover:bg-blue-600 group-hover:text-white transition-colors bg-transparent"
+                  >
+                    Learn More
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-blue-600">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-bold text-white mb-4">Ready to Upgrade Your Technology?</h2>
+          <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+            Get in touch with our team for a free consultation and quote on your next technology project.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button size="lg" variant="secondary">
+              Get Free Quote
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="border-white text-white hover:bg-white hover:text-blue-600 bg-transparent"
+            >
+              Call 1300 SABRTEL
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-4 gap-8">
+            <div>
+              <h3 className="text-xl font-bold mb-4">Sabrtel</h3>
+              <p className="text-gray-400 mb-4">
+                Your trusted technology partner for telecommunications and smart home solutions.
+              </p>
+              <div className="flex space-x-2">
+                <Badge variant="outline" className="text-xs text-white">
+                  Licensed
+                </Badge>
+                <Badge variant="outline" className="text-xs text-white">
+                  Insured
+                </Badge>
+              </div>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Services</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li>
+                  <Link href="/services" className="hover:text-white">
+                    Telecommunications
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services" className="hover:text-white">
+                    Home Theatre
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services" className="hover:text-white">
+                    Smart Home
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services" className="hover:text-white">
+                    CCTV Security
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services" className="hover:text-white">
+                    Network Cabling
+                  </Link>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Company</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li>
+                  <Link href="/about" className="hover:text-white">
+                    About Us
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/projects" className="hover:text-white">
+                    Projects
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/contact" className="hover:text-white">
+                    Contact
+                  </Link>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Contact</h4>
+              <div className="space-y-2 text-gray-400">
+                <div className="flex items-center space-x-2">
+                  <Phone className="h-4 w-4" />
+                  <span>1300 SABRTEL</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Mail className="h-4 w-4" />
+                  <span>info@sabrtel.com.au</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+            <p>&copy; 2024 Sabrtel. All rights reserved.</p>
+          </div>
+        </div>
       </footer>
     </div>
-  );
+  )
 }
